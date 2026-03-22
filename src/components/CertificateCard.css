@@ -1,0 +1,152 @@
+/* CertificateCard.css */
+
+.certificate-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.certificate-card {
+  width: 700px;
+  height: 480px;
+  background: white;
+  border-radius: 12px;
+  border: 2px solid #1e293b;
+  padding: 40px;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box; /* Importante para sa PDF scaling */
+  overflow: hidden; /* Pinipigilan ang SVG na lumabas sa border-radius */
+}
+
+/* Container para sa decoration */
+.certificate-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Para hindi maharangan ang text selection */
+  z-index: 0;
+}
+
+/* SVG Triangle Positioning */
+.left-triangle {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.right-triangle {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.certificate-content {
+  position: relative;
+  z-index: 1; /* Sinisigurado na ang text ay nasa ibabaw ng kulay */
+}
+
+.certificate-content h1 {
+  font-size: 36px;
+  font-weight: 700;
+  margin: 10px 0 0 0;
+  color: #0f172a;
+}
+
+.certificate-content h2 {
+  font-size: 20px;
+  font-weight: 500;
+  margin: 5px 0 30px 0;
+  color: #1e293b;
+}
+
+.presented {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+.name {
+  font-size: 32px;
+  font-weight: 600;
+  color: #f59e0b; 
+  margin: 0 0 15px 0;
+}
+
+.course {
+  font-size: 14px;
+  color: #334155;
+  margin-bottom: 20px;
+}
+
+/* Center ID Section */
+.mid-id-section {
+  margin: 15px auto;
+  padding: 8px 15px;
+  border-top: 1px dashed #cbd5e1;
+  border-bottom: 1px dashed #cbd5e1;
+  display: inline-block;
+}
+
+.id-label {
+  display: block;
+  font-size: 10px;
+  color: #64748b;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.id-value {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  color: #1e293b;
+  font-weight: bold;
+}
+
+/* Footer Section */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.date, .signature {
+  width: 150px; /* Fixed width para hindi mag-shift sa PDF */
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.date div, .signature div {
+  border-top: 1px solid #1e293b;
+  margin-top: 5px;
+  padding-top: 5px;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* Download Button Style */
+.download-btn {
+  background: #1e293b;
+  color: white;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.download-btn:hover {
+  background: #0f172a;
+}
+
+/* Verification Status Overlay */
+.invalid {
+  filter: grayscale(80%) opacity(0.7);
+}

@@ -22,6 +22,17 @@ export default function Generator({ preview, setPreview }) {
 
 
   const handleGenerate = async () => {
+
+    //Validation
+    if (!form.name.trim() ||
+      !form.course.trim() ||
+      !form.certificateTitle.trim() ||
+      !form.issuedBy.trim()) {
+      alert("Please fill in all required fields.");
+      return;
+    }
+
+    //CRYPTO.JS
     const keys = generateKeyPair();
 
     const data = {

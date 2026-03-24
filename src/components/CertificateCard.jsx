@@ -93,7 +93,7 @@ export default function CertificateCard({ data, id, invalid }) {
               <div>{displayDate}</div>
             </div>
             <div className="signature">
-              <span>Signature</span>
+              <span>Issued By</span>
               <div>{issuedBy || "Issuer Name"}</div>
             </div>
           </div>

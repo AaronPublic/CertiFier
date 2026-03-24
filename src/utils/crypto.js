@@ -60,3 +60,18 @@ export function verifySignature(data, signatureBase64, publicKeyBase64) {
   // Kung may nabago kahit isang tuldok sa 'data', magbabalik ito ng 'false'.
   return nacl.sign.detached.verify(message, signature, publicKey);
 }
+
+// Generate Certificate ID based on publicKey + signature
+export async function generateCertificateId(publicKey, signature) {
+  const encoder = new TextEncoder();
+  const data = encoder.encode(publicKey + signature);
+
+  const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+
+  // Convert to HEX
+  const hashHex = hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+
+  // Optional: paikliin (first 16 chars)
+  return "UA-" + hashHex.substring(0, 16).toUpperCase();
+}

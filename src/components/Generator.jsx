@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { generateKeyPair, signData } from "../utils/crypto";
 import { saveCertificate } from "../utils/storage";
+import { generateKeyPair, signData, generateCertificateId } from "../utils/crypto";
 
 export default function Generator({ preview, setPreview }) {
   const [form, setForm] = useState({
@@ -20,9 +20,8 @@ export default function Generator({ preview, setPreview }) {
     }));
   };
 
-  const generateId = () => "CERT-" + Date.now();
 
-  const handleGenerate = () => {
+  const handleGenerate = async () => {
     const keys = generateKeyPair();
 
     const data = {
@@ -31,7 +30,9 @@ export default function Generator({ preview, setPreview }) {
     };
 
     const signature = signData(data, keys.privateKey);
-    const id = generateId();
+
+    // 🔥 NEW: Generate ID based on publicKey + signature
+    const id = await generateCertificateId(keys.publicKey, signature);
 
     const cert = {
       id,

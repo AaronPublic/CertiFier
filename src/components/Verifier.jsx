@@ -8,6 +8,19 @@ export default function Verifier({ setPreview }) {
     message: "",
     type: "" // "valid" | "invalid" | "loading"
   });
+  //Back to Default State if Invalid
+  const defaultCert = {
+  id: "",
+  data: {
+    name: "",
+    course: "",
+    certificateTitle: "",
+    issuedBy: "",
+    date: ""
+  },
+  signature: "",
+  publicKey: ""
+};
 
   const handleVerify = () => {
     // STEP 1: Check muna kung empty ang input. 
@@ -22,7 +35,7 @@ export default function Verifier({ setPreview }) {
 
     // STEP 2: Kung may laman ang input, tsaka lang natin i-clear ang lumang preview
     // at magpapakita ng loading status.
-    setPreview(null);
+    setPreview(defaultCert);
     setStatus({ message: "Verifying...", type: "loading" });
 
     // STEP 3: Hanapin ang certificate sa storage
@@ -95,3 +108,12 @@ export default function Verifier({ setPreview }) {
     </div>
   );
 }
+//OLD CERT IDS BASED FOR DATE
+//CERT-1774353536376
+//CERT-1774353590283
+
+
+//NEW ID BASED ON PUBLIC KEY + SIGNATURE
+//CERT-AD4C2AFBEDB5DEB8
+
+//UA-E1BB0B3E4835586E

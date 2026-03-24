@@ -10,3 +10,6 @@ export function getCertificate(id) {
   const existing = JSON.parse(localStorage.getItem("certs")) || {};
   return existing[id];
 }
+
+//CERT-1774160873974
+//CERT-1774159879591
